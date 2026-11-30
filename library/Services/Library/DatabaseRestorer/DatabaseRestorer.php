@@ -179,7 +179,7 @@ class DatabaseRestorer implements DatabaseRestorerInterface
         foreach ($tables as $table) {
             $data[$table] = [];
 
-            $result = $db->select("SELECT * FROM `${table}`");
+            $result = $db->select("SELECT * FROM `{$table}`");
             if ($result && $result->count() > 0) {
                 $rows = [];
                 while (!$result->EOF) {
