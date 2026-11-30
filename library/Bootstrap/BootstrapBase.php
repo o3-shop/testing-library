@@ -70,11 +70,24 @@ abstract class BootstrapBase
 
         $config->init();
 
-        register_shutdown_function(function () {
-            $serviceCaller = new ServiceCaller($this->getTestConfig());
-            $serviceCaller->setParameter('cleanup', true);
-            $serviceCaller->callService('ProjectConfiguration');
-        });
+        // Only the process that runs the suite deletes the project configuration backup. A PHPUnit isolation child
+        // (@runInSeparateProcess) loads this bootstrap too and would delete the backup of the main process.
+        if (self::ownsProjectConfigurationBackup()) {
+            register_shutdown_function(function () {
+                $serviceCaller = new ServiceCaller($this->getTestConfig());
+                $serviceCaller->setParameter('cleanup', true);
+                $serviceCaller->callService('ProjectConfiguration');
+            });
+        }
+    }
+
+    /**
+     * False in a child process PHPUnit starts for process isolation: its process template sets
+     * $GLOBALS['__PHPUNIT_BOOTSTRAP'] right before it requires the bootstrap (and unsets it afterwards).
+     */
+    public static function ownsProjectConfigurationBackup(): bool
+    {
+        return !isset($GLOBALS['__PHPUNIT_BOOTSTRAP']);
     }
 
     /**
