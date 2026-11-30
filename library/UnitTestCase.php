@@ -156,7 +156,7 @@ abstract class UnitTestCase extends BaseTestCase
      *
      * @return TestResult
      */
-    public function run(TestResult $result = null): TestResult
+    public function run(?TestResult $result = null): TestResult
     {
         $originalErrorReportingLevel = error_reporting();
         error_reporting($originalErrorReportingLevel & ~E_NOTICE);
@@ -739,7 +739,7 @@ abstract class UnitTestCase extends BaseTestCase
      *
      * @return object
      */
-    public function getProxyClass($superClassName, array $params = null)
+    public function getProxyClass($superClassName, ?array $params = null)
     {
         $proxyClassName = $this->getProxyClassName($superClassName);
         if (!empty($params)) {
