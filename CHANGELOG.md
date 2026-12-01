@@ -4,9 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [2.0.0] - unreleased
+## [v2.0.1] - 2026-12-01
 
 For O3-Shop 2.0. The 1.x line stays as it is for O3-Shop 1.x.
+
+The first 2.0 release. `v2.0.0` is skipped: Packagist already had that version from an older tag on `main`, and Packagist never changes a published version, so it was withdrawn there.
 
 ### Removed
 - The Selenium/Mink/Codeception toolchain: `AcceptanceTestCase` (and its deprecated aliases `oxTestCase`, `oxAcceptanceTestCase`), `MinkWrapper`, `Bootstrap\SeleniumBootstrap`, the runners `runtests-codeception`, `runtests-codeception-admin`, `runtests-codeception-shop` and `runtests-selenium` with the `AllTestsSelenium` suite, the `TestConfig` getters and `test_config.yml` keys for the Selenium server, browser and screenshots, and the dependencies `behat/mink`, `o3-shop/mink-selenium-driver`, `symfony/dom-crawler`, `codeception/*`, `o3-shop/codeception-modules` and `o3-shop/codeception-page-objects`. O3-Shop's browser tests run on Playwright. Modules that still need the old acceptance base classes stay on testing-library 1.x or require those packages themselves.
