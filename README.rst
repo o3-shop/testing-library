@@ -5,12 +5,12 @@ O3-Shop Testing Library
     :target: https://packagist.org/packages/o3-shop/testing-library
 
 The O3-Shop testing library can be used to test O3-Shop with
-existing or new Unit, Integration, Mink or QUnit tests. Furthermore, it
+existing or new Unit and Integration tests. Furthermore, it
 can also be very helpful to developers who create a module for the O3-Shop.
 
 This library is meant to help developers check their shop/module code
 with ease. It contains all the required tools and dependencies to
-execute unit tests, selenium tests, metrics.
+execute unit and integration tests and metrics.
 
 Requirements
 ------------
@@ -123,13 +123,12 @@ Several test runners are available for use once testing library is prepared.
 These are available in ``bin`` or ``vendor/bin`` directory:
 
 * ``runtests`` - run shop/module unit and integration tests.
-* ``runtests-selenium`` - run shop/module selenium tests.
 * ``runtests-coverage`` - run shop/module tests with code coverage.
 * ``runmetrics`` - execute code metrics test for shop/module.
 
 Additionally you can pass parameters to these scripts. ``runmetrics``
 uses ``pdepend``, and all ``runtests`` uses ``phpunit``. You can add
-``phpunit`` parameters to ``runtests``, ``runtests-selenium``,
+``phpunit`` parameters to ``runtests`` and
 ``runtests-coverage``. You can add ``pdepend`` parameters to
 ``runmetrics``. To see which additional options can be passed to test
 runner, add ``--help`` option to the command (i.e.
@@ -144,14 +143,10 @@ Some usage examples:
    ``bin/runtests --filter match_pattern path/to/test/fileTest.php``
 3. Running one or multiple test suites -
    ``TEST_DIRS=unit,integration bin/runtests``
-4. Running all Codeception tests -
-   ``bin/runtests-codeception``
-5. Running a specific Codeception test from the main (shop) suite -
-   ``bin/runtests-codeception-shop GiftRegistryCest::addProductToUserGiftRegistry``
 
 One thing to note when adding parameters to these tools - always provide
 file/folder at the end as it will no longer be picked automatically. Use
-AllTestsUnit or AllTestsSelenium respectively to run all tests.
+AllTestsUnit to run all tests.
 
 Run with PHPStorm
 ~~~~~~~~~~~~~~~~~
@@ -239,14 +234,6 @@ additional functionality and options when testing.
 +------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | **run\_tests\_for\_modules**             | Whether to run modules unit tests. All modules provided in modules\_path will be tested. If shop\_tests\_path and run\_shop\_tests are set, shop tests will be run with module tests. Default ``true``.                                                                                                 |
 +------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| **screen\_shots\_path**                  | Folder where to save selenium screen shots. If not specified, screenshots will not be taken. Default ``null``. Default ``false``.                                                                                                                                                                       |
-+------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| **screen\_shots\_url**                   | Url, where selenium screen shots should be available. Default ``null``.                                                                                                                                                                                                                                 |
-+------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| **browser\_name**                        | Browser name which will be used for acceptance testing. Possible values: ``*iexplore, *iehta, *firefox, *chrome, *piiexplore, *pifirefox, *safari, *opera``. make sure that path to browser executable is known for the system. Default ``firefox``.                                                    |
-+------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| **selenium\_server\_ip**                 | Selenium server IP address. Used to connect to selenium server when Mink selenium driver is used for acceptance tests. Default ``127.0.0.1``.                                                                                                                                                           |
-+------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | **additional\_test\_paths**              | Used for running additional tests. It's possible to add paths separated by comma. Loads tests in same manner as eShop or modules tests.                                                                                                                                                                 |
 +------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | **retry\_times\_after\_test\_fail**      | How many times to try test before marking it as failure. Could be used for unstable tests which fails randomly.                                                                                                                                                                                         |
@@ -265,11 +252,6 @@ Testing library gives possibility to make some actions before UNIT test run.
 So if there is a need to to do that, add additional.inc.php file into
 tests directory and it will be executed.
 
-**Note:**
-
-  Use addTestData() method and testSql directory to change environment for Acceptance tests.
-  Read more in a section Writing acceptance tests.
-
 Writing Tests
 -------------
 
@@ -277,10 +259,9 @@ Directory Structure
 ~~~~~~~~~~~~~~~~~~~
 
 Module tests should be placed in module root directory:
-``path/to/shop/modules/my_module/tests``. Tests can by placed in three
-directories: unit, integration and acceptance depending on tests type.
-``./runtests`` collects tests from unit and integration directories,
-while ``./runtests-selenium`` - from acceptance. Code coverage is
+``path/to/shop/modules/my_module/tests``. Tests can be placed in two
+directories, unit and integration, depending on the test type.
+``./runtests`` collects tests from both directories. Code coverage is
 calculated from both unit and integration tests.
 
 Writing unit and integration tests
@@ -321,79 +302,6 @@ Run unit and integration test dependent if Subshops is enabled:
 
 Rest of the methods can be found in class: ``OxidEsales\TestingLibrary\UnitTestCase``.
 
-Writing acceptance tests
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Currently for acceptance testing Mink library and selenium driver is used.
-
-**Note:**
-
-  selenium-server-standalone-jar 2.47.1 is used for testing.
-  There might be some issues with older versions `issue #13 <https://github.com/o3-shop/testing_library/issues/13>`__
-
-Acceptance tests should be placed under
-``tests/acceptance`` directory and extend
-``OxidEsales\TestingLibrary\AcceptanceTestCase``.
-
-Tested module will be activated by default.
-Some data might be also added by extending
-``AcceptanceTestCase::addTestData()`` method and activating module
-manually. This method will be run before any test and before database
-dump creation, once per tests suite.
-
-For acceptance testing
-shop is installed with default demodata. Additional demodata can be
-added to ``testSql`` directory by the name of ``demodata_EE.sql``,
-``demodata_PE_CE.sql`` or ``demodata_EE_mall.sql`` (when subshop
-functionality is enabled in test\_config). These files will be loaded on
-top of the database depending on the shop edition. Any additional files,
-needed for testing can be placed under ``testData`` directory - all
-content will be copied onto the shop source before running tests.
-
-A useful method for preparing the shop is
-``AcceptanceTestCase::callShopSC()``. With this method
-you can e.g. insert a new article or modify config variables. For detailed
-usage examples have a look at the O3-Shop acceptance tests.
-
-Methods usage
-^^^^^^^^^^^^^
-
-Testing library provides methods which allows write tests easier. Some methods usages are described bellow:
-
-Activating theme:
-
-.. code:: php
-
-    // This will activate azure theme.
-    $this->activateTheme('azure');
-
-Add article to basket:
-
-.. code:: php
-
-    // This will add article with ID 1001 to basket.
-    $this->addToBasket("1001");
-
-Update items amount in basket: *(Note that item must be in basket in order to change it)*
-
-.. code:: php
-
-    // This will update article with ID 1001 in basket to have 2 items.
-    $this->changeBasket("1001", 2);
-
-.. code:: php
-
-    // This will remove an item from basket.
-    $this->changeBasket("1001", 0);
-
-Login user in front end side:
-
-.. code:: php
-
-    $this->loginInFrontend("example_test@o3-shop.dev", "useruser");
-
-Rest of the methods can be found in class: ``OxidEsales\TestingLibrary\AcceptanceTestCase``.
-
 Changing database restoration mechanism
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -410,7 +318,6 @@ Library API
 ~~~~~~~~~~~
 
 - ``test_config.yml`` parameters
-- ``OxidEsales\TestingLibrary\AcceptanceTestCase``
 - ``OxidEsales\TestingLibrary\UnitTestCase``
 - ``\OxidEsales\TestingLibrary\ServiceCaller``
 - ``OxidEsales\TestingLibrary\Services`` called via ``\OxidEsales\TestingLibrary\ServiceCaller``
