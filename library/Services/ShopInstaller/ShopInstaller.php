@@ -291,7 +291,7 @@ class ShopInstaller implements ShopServiceInterface
     {
         $dbHandler = $this->getDbHandler();
         $shopId = 1;
-        $oxid = md5("${name}_1");
+        $oxid = md5("{$name}_1");
 
         $dbHandler->query("DELETE from oxconfig WHERE oxvarname = '$name';");
         $dbHandler->query("REPLACE INTO `oxconfig` (`OXID`, `OXSHOPID`, `OXMODULE`, `OXVARNAME`, `OXVARTYPE`, `OXVARVALUE`) VALUES
