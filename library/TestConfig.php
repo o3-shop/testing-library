@@ -379,56 +379,6 @@ class TestConfig
     }
 
     /**
-     * Returns selenium server ip address.
-     *
-     * @return string|null
-     */
-    public function getSeleniumServerIp()
-    {
-        return $this->getValue('selenium_server_ip');
-    }
-
-    /**
-     * Returns selenium server port.
-     *
-     * @return string|null
-     */
-    public function getSeleniumServerPort()
-    {
-        return $this->getValue('selenium_server_port');
-    }
-
-    /**
-     * Returns which browser should be used when running selenium tests.
-     *
-     * @return string|null
-     */
-    public function getBrowserName()
-    {
-        return $this->getValue('browser_name');
-    }
-
-    /**
-     * Returns path where to store screenshots on selenium test failure.
-     *
-     * @return string|null
-     */
-    public function getScreenShotsPath()
-    {
-        return $this->getValue('screen_shots_path');
-    }
-
-    /**
-     * Returns url which should be used to display path to screenshots.
-     *
-     * @return string|null
-     */
-    public function getScreenShotsUrl()
-    {
-        return $this->getValue('screen_shots_url');
-    }
-
-    /**
      * Whether to run shop tests.
      *
      * @return string|null

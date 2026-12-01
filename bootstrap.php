@@ -28,22 +28,5 @@ require_once TEST_LIBRARY_PATH . 'Deprecated.php';
 
 define('OXID_PHP_UNIT', true);
 
-$sTestFilePath = strtolower(implode(',', $_SERVER['argv']));
-$sTestType = 'unit';
-foreach (['acceptance', 'selenium', 'javascript'] as $search) {
-    if (strpos($sTestFilePath, $search) !== false) {
-        $sTestType = 'acceptance';
-        break;
-    }
-}
-
-switch ($sTestType) {
-    case 'acceptance':
-        $bootstrap = new OxidEsales\TestingLibrary\Bootstrap\SeleniumBootstrap();
-        break;
-    default:
-        $bootstrap = new OxidEsales\TestingLibrary\Bootstrap\UnitBootstrap();
-        break;
-}
-
+$bootstrap = new OxidEsales\TestingLibrary\Bootstrap\UnitBootstrap();
 $bootstrap->init();

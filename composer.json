@@ -25,35 +25,21 @@
         "monolog/monolog": "^2.0",
         "pdepend/pdepend": "^2.10",
         "mikey179/vfsstream": "~1.6.8",
-        "behat/mink": "~1.5.0",
-        "o3-shop/mink-selenium-driver": "~v1.0.0",
         "symfony/yaml": "~3.0 || ^5.4",
         "incenteev/composer-parameter-handler": "~2.0",
-        "symfony/dom-crawler": "v2.7.* || ^5.4",
         "symfony/filesystem": "^4.4.17 || ^5.4",
         "o3-shop/shop-facts": "^1.0.0",
         "o3-shop/shop-unified-namespace-generator": "^1.0.0",
         "phpunit/php-code-coverage": "^9.2.3",
-        "codeception/codeception": "^4",
-        "codeception/module-asserts": "^1.3",
-        "codeception/module-webdriver": "^1.1",
-        "codeception/module-db": "^1.0",
-        "codeception/module-filesystem": "^1.0",
-        "o3-shop/codeception-modules": "^1.0.0",
-        "o3-shop/codeception-page-objects": "^v1.0.0",
         "o3-shop/developer-tools": "^1.0.0",
-        "o3-shop/shop-ce": "^1.2 || dev-*",
+        "o3-shop/shop-ce": "^1.2 || ^2.0 || dev-*",
         "symfony/polyfill-intl-idn": "^1.38.1"
     },
     "bin": [
         "bin/reset-shop",
         "bin/runmetrics",
         "bin/runtests",
-        "bin/runtests-codeception",
-        "bin/runtests-codeception-admin",
-        "bin/runtests-codeception-shop",
-        "bin/runtests-coverage",
-        "bin/runtests-selenium"
+        "bin/runtests-coverage"
     ],
     "include-path": [
         "../../symfony/yaml/"
