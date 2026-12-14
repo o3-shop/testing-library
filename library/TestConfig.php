@@ -57,7 +57,8 @@ class TestConfig
     {
         $yamlFile = $this->getConfigFileName();
         if (!file_exists($yamlFile)) {
-            die("Configuration file 'test_config.yml' was not found. Please refer to documentation for instructions.\n");
+            file_put_contents('php://stderr', "Configuration file 'test_config.yml' was not found. Please refer to documentation for instructions.\n");
+            exit(1);
         }
         $yaml = Yaml::parse(file_get_contents($yamlFile));
         $this->configuration = array_merge($yaml['mandatory_parameters'], $yaml['optional_parameters']);

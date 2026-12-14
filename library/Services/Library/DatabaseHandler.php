@@ -265,7 +265,8 @@ class DatabaseHandler
         try {
             CliExecutor::executeCommand($command);
         } catch (Exception $e) {
-            exit($e->getMessage() . PHP_EOL . $e->getTraceAsString() . PHP_EOL);
+            file_put_contents('php://stderr', $e->getMessage() . PHP_EOL . $e->getTraceAsString() . PHP_EOL);
+            exit(1);
         }
     }
 

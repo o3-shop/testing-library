@@ -159,7 +159,9 @@ abstract class BootstrapBase
         try {
             $serviceCaller->callService('ShopInstaller');
         } catch (\Exception $e) {
-            exit('Failed to install shop with message: ' . $e->getMessage() . PHP_EOL . $e->getTraceAsString());
+            // exit('string') ends with status 0 and turns a failed install into a green run (o3-shop/o3-shop#303).
+            file_put_contents('php://stderr', 'Failed to install shop with message: ' . $e->getMessage() . PHP_EOL . $e->getTraceAsString() . PHP_EOL);
+            exit(1);
         }
     }
 
