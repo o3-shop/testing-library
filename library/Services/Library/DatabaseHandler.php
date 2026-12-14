@@ -262,11 +262,9 @@ class DatabaseHandler
      */
     protected function executeCommand($command)
     {
-        try {
-            CliExecutor::executeCommand($command);
-        } catch (Exception $e) {
-            exit($e->getMessage() . PHP_EOL . $e->getTraceAsString() . PHP_EOL);
-        }
+        // Let it propagate: callers fail the run (BootstrapBase exits 1), and a remote
+        // service.php prints it into the response instead of losing it on the server's stderr.
+        CliExecutor::executeCommand($command);
     }
 
     /**
